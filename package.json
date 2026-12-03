@@ -1,7 +1,7 @@
 {
   "name": "voice-assistant-app",
   "version": "1.0.0",
-  "description": "Browser voice assistant built on AssemblyAI: Universal-3.6 Pro Realtime speech-to-text, an LLM through LLM Gateway, and AssemblyAI Text-to-Speech.",
+  "description": "Browser voice assistant built on AssemblyAI: AssemblyAI-STT-3.7-Realtime-Agent speech-to-text, an LLM through LLM Gateway, and AssemblyAI Text-to-Speech.",
   "type": "module",
   "main": "server.js",
   "scripts": {

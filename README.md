@@ -2,7 +2,7 @@
 
 A conversational voice assistant that runs in a browser tab. Click **Connect**, talk into your mic, and the assistant talks back. The whole pipeline runs on one AssemblyAI API key, which stays on a small Node server:
 
-- **Speech-to-text:** [Universal-3.6 Pro Realtime](https://www.assemblyai.com/blog/universal-3-6-pro-realtime) (`universal-3-6-pro`) over a raw WebSocket, with turn detection built in
+- **Speech-to-text:** [AssemblyAI-STT-3.7-Realtime-Agent](https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7) (`assemblyai-stt-3-7-realtime-agent`) over a raw WebSocket, with turn detection built in
 - **LLM:** any model from [LLM Gateway](https://www.assemblyai.com/docs/llm-gateway/available-models), called from the server
 - **Text-to-speech:** the [AssemblyAI Text-to-Speech API](https://www.assemblyai.com/products/text-to-speech) (`assemblyai-tts-1`), opened in the browser with the SDK's `TextToSpeechSession`
 
@@ -30,7 +30,7 @@ Browser                                              Node server (server.js)
 │        │                             │
 │        ▼                             │
 │ WebSocket ?token=stt ────────────────┼──► wss://streaming.assemblyai.com/v3/ws
-│   Begin / Turn / Termination ◄───────┼──   speech_model=universal-3-6-pro
+│   Begin / Turn / Termination ◄───────┼──   speech_model=assemblyai-stt-3-7-realtime-agent
 │        │ end_of_turn: true           │
 │        ▼                             │            ┌─────────────────────────────────────┐
 │ POST /api/reply ─────────────────────┼──────────► │ client.llmGateway.chatCompletions   │
@@ -122,7 +122,7 @@ tts = new TextToSpeechSession({
 await tts.connect(); // resolves with the Begin frame
 
 const params = new URLSearchParams({
-  speech_model: "universal-3-6-pro",
+  speech_model: "assemblyai-stt-3-7-realtime-agent",
   encoding: "pcm_s16le",
   sample_rate: "16000",
   token: tokens.stt,
@@ -150,7 +150,7 @@ While the agent is talking, a `Turn` of two or more words is a real interruption
 
 **System prompt.** The prompt travels with every `/api/reply` request, so edit the textarea and the next turn uses it. In production, keep the prompt on the server and let the page send only the conversation. Keep replies short and in full sentences with punctuation; the text-to-speech model takes its pacing and tone from the punctuation.
 
-**Turn detection.** Universal-3.6 Pro Realtime decides when a turn ends on its own, and its defaults suit most conversations. Start there.
+**Turn detection.** AssemblyAI-STT-3.7-Realtime-Agent decides when a turn ends on its own, and its defaults suit most conversations. Start there.
 
 **Tools.** Tools live in the LLM request. To give the LLM a function, replace the `/api/reply` route with one that passes OpenAI-style `tools` to `client.llmGateway.chatCompletions`, runs the function the model asks for, appends the result as a `tool` message and calls the model again. The browser code doesn't change. The full route is in the blog post.
 

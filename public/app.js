@@ -31,7 +31,7 @@ async function connect() {
 
   // 4. Speech-to-text WebSocket, opened with its own token
   const params = new URLSearchParams({
-    speech_model: "universal-3-6-pro",
+    speech_model: "assemblyai-stt-3-7-realtime-agent",
     encoding: "pcm_s16le",
     sample_rate: "16000",
     token: tokens.stt,
