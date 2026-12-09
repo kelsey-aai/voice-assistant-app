@@ -4,7 +4,7 @@ A conversational voice assistant that runs in a browser tab. Click **Connect**, 
 
 - **Speech-to-text:** [AssemblyAI-STT-3.7-Realtime-Agent](https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7) (`assemblyai-stt-3-7-realtime-agent`) over a raw WebSocket, with turn detection built in
 - **LLM:** any model from [LLM Gateway](https://www.assemblyai.com/docs/llm-gateway/available-models), called from the server
-- **Text-to-speech:** the [AssemblyAI Text-to-Speech API](https://www.assemblyai.com/products/text-to-speech) (`assemblyai-tts-1`), opened in the browser with the SDK's `TextToSpeechSession`
+- **Text-to-speech:** the [AssemblyAI Text-to-Speech API](https://www.assemblyai.com/products/text-to-speech) (AssemblyAI-TTS-1.1, `assemblyai-tts-1-1`), opened in the browser with the SDK's `TextToSpeechSession`
 
 Companion code for the blog post **[Build a voice assistant app with AssemblyAI](https://www.assemblyai.com/blog/build-a-voice-assistant-app-with-assemblyai)**.
 
